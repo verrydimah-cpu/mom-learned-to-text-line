@@ -37,6 +37,17 @@ Draft (111): MOM: I tried to send a heart and sent a location pin instead. Now D
 Rev1 sharpen twist (119): MOM: I TRIED TO SEND A HEART AND SENT MY LOCATION INSTEAD. YOUR DAD THINKS I'M LOST AT TARGET. I AM AT TARGET. AISLE 9.
 Rev2 compress + read-aloud (111): final ENTRY below; caps dropped so
 "Aisle 9." lands deadpan, commas speed the setup.
+
+REVISION 3 (post-check polish): re-read the final line aloud and
+re-checked each beat: (1) heart-vs-location is an instantly visual,
+specific texting mistake; (2) "Dad thinks I'm lost at Target" sets
+up a false alarm; (3) "I am at Target. Aisle 9." confirms it deadpan
+with a concrete aisle number, so the twist lands twice. No word
+could be cut or swapped without weakening that timing, and at
+111/120 chars it already sits comfortably inside the limit, so the
+line is kept exactly as-is. The code below was hardened instead:
+an explicit length assert guards the 120-char cap, and the entry is
+written as explicit UTF-8 bytes with no trailing newline.
 """
 
 import os
@@ -45,9 +56,10 @@ ENTRY = "MOM: I tried to send a heart, sent my location instead. Dad thinks I'm 
 
 
 def main():
+    assert 1 <= len(ENTRY) <= 120, f"ENTRY must be 1-120 chars, got {len(ENTRY)}"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "wb") as f:
+        f.write(ENTRY.encode("utf-8"))
 
 
 if __name__ == "__main__":
