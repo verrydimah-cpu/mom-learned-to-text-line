@@ -15,5 +15,8 @@ python3 -P -s main.py
 Writes the entry to `/output/entry.txt` (UTF-8, no trailing newline).
 Chosen from 16 candidates via a pairwise tournament, then revised twice:
 sharpened twist, then compression/read-aloud. Final length: 111 characters (limit 120).
+Revision 3 (post-check polish): the line was re-read aloud and its "Aisle 9."
+twist re-checked beat by beat, then kept exactly as-is; `main.py` now asserts
+the 1–120 character limit before writing the entry as explicit UTF-8 bytes.
 
 MIT License.
